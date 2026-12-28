@@ -1,5 +1,6 @@
-import "../styles/styleAll.css"
 import { useEffect, useState, type FormEvent } from "react"
+import "../styles/styleAll.css"
+import TodoList from "./TodoList"
 
 type Todo = {
   id: number
@@ -100,34 +101,11 @@ function Todo() {
         </button>
       </div>
 
-      <ul className="task-list">
-        {filteredItems.map((item) => (
-          <li className="task-item" key={item.id}>
-            <label
-              className="task-label"
-              style={{
-                textDecoration: item.isDone ? "line-through" : "none",
-                color: item.isDone ? "#737373" : "#e5e5e5",
-              }}
-            >
-              <span>{item.task}</span>
-              <input
-                className="input-check"
-                type="checkbox"
-                checked={item.isDone}
-                onChange={() => toggleTodo(item.id)}
-              />
-            </label>
-            <button
-              type="button"
-              className="btn-delete"
-              onClick={() => remove(item.id)}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
+      <TodoList
+        filteredItems={filteredItems}
+        toggleTodo={toggleTodo}
+        remove={remove}
+      />
     </div>
   )
 }

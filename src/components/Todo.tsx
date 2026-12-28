@@ -1,6 +1,7 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useState } from "react"
 import "../styles/styleAll.css"
 import TodoList from "./TodoList"
+import TodoForm from "./TodoForm"
 
 type Todo = {
   id: number
@@ -9,7 +10,6 @@ type Todo = {
 }
 
 function Todo() {
-  const [info, setInfo] = useState("")
   const [items, setItems] = useState<Todo[]>(() => {
     const saved = localStorage.getItem("myInfo")
     return saved ? JSON.parse(saved) : []
@@ -20,12 +20,9 @@ function Todo() {
     localStorage.setItem("myInfo", JSON.stringify(items))
   }, [items])
 
-  const add = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!info.trim()) return
-    const todo = { id: Date.now(), task: info.trim(), isDone: false }
+  const add = (taskText: string) => {
+    const todo = { id: Date.now(), task: taskText, isDone: false }
     setItems([todo, ...items])
-    setInfo("")
   }
 
   const remove = (removeId: number) => {
@@ -57,19 +54,9 @@ function Todo() {
   })
 
   return (
-    <div className="container">
-      <form className="task-form" onSubmit={add}>
-        <input
-          className="task-input"
-          type="text"
-          placeholder="New task..."
-          value={info}
-          onChange={(e) => setInfo(e.target.value)}
-        />
-        <button className="btn-add" type="submit">
-          Add
-        </button>
-      </form>
+    <div className="container"> 
+
+      <TodoForm add={add}/>
 
       <button className="btn-clear" type="button" onClick={clear}>
         Clear all

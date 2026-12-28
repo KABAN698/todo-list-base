@@ -1,4 +1,3 @@
-
 type TodoItemProps = {
   item: {
     id: number,

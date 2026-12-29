@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import "../styles/styleAll.css"
 import TodoList from "./TodoList"
 import TodoForm from "./TodoForm"
+import Button from "./Button"
 
 type Todo = {
   id: number
@@ -54,38 +55,38 @@ function Todo() {
   })
 
   return (
-    <div className="container"> 
+    <div className="container">
 
-      <TodoForm add={add}/>
+      <TodoForm add={add} />
 
-      <button className="btn-clear" type="button" onClick={clear}>
+      <Button className="btn-clear" type="button" onClick={clear}>
         Clear all
-      </button>
+      </Button>
 
       <div className="btns-filter">
-        <button
+        <Button
           type="button"
           className={filter === "all" ? "active" : ""}
           onClick={() => setFilter("all")}
         >
           All
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
           className={filter === "active" ? "active" : ""}
           onClick={() => setFilter("active")}
         >
           Active
-        </button>
+        </Button>
 
-        <button
+        <Button
           type="button"
           className={filter === "completed" ? "active" : ""}
           onClick={() => setFilter("completed")}
         >
           Completed
-        </button>
+        </Button>
       </div>
 
       <TodoList

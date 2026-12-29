@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
-import "../styles/styleAll.css"
+import styles from "../styles/Todo.module.css"
 import TodoList from "./TodoList"
 import TodoForm from "./TodoForm"
 import Button from "./Button"
+import TodoFilter from "./TodoFilter"
 
 type Todo = {
   id: number
@@ -55,38 +56,20 @@ function Todo() {
   })
 
   return (
-    <div className="container">
+    <div className="">
 
       <TodoForm add={add} />
 
-      <Button 
-      className="btn-clear" 
-      onClick={clear}>
+      <Button
+        className=""
+        onClick={clear}>
         Clear all
       </Button>
 
-      <div className="btns-filter">
-        <Button
-          className={filter === "all" ? "active" : ""}
-          onClick={() => setFilter("all")}
-        >
-          All
-        </Button>
-
-        <Button
-          className={filter === "active" ? "active" : ""}
-          onClick={() => setFilter("active")}
-        >
-          Active
-        </Button>
-
-        <Button
-          className={filter === "completed" ? "active" : ""}
-          onClick={() => setFilter("completed")}
-        >
-          Completed
-        </Button>
-      </div>
+      <TodoFilter
+        filter={filter}
+        setFilter={setFilter}
+      />
 
       <TodoList
         filteredItems={filteredItems}

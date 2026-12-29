@@ -59,13 +59,14 @@ function Todo() {
 
       <TodoForm add={add} />
 
-      <Button className="btn-clear" type="button" onClick={clear}>
+      <Button 
+      className="btn-clear" 
+      onClick={clear}>
         Clear all
       </Button>
 
       <div className="btns-filter">
         <Button
-          type="button"
           className={filter === "all" ? "active" : ""}
           onClick={() => setFilter("all")}
         >
@@ -73,7 +74,6 @@ function Todo() {
         </Button>
 
         <Button
-          type="button"
           className={filter === "active" ? "active" : ""}
           onClick={() => setFilter("active")}
         >
@@ -81,7 +81,6 @@ function Todo() {
         </Button>
 
         <Button
-          type="button"
           className={filter === "completed" ? "active" : ""}
           onClick={() => setFilter("completed")}
         >

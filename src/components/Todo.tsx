@@ -5,14 +5,14 @@ import TodoForm from "./TodoForm"
 import Button from "./Button"
 import TodoFilter from "./TodoFilter"
 
-type Todo = {
+type TodoType = {
   id: number
   task: string
   isDone: boolean
 }
 
 function Todo() {
-  const [items, setItems] = useState<Todo[]>(() => {
+  const [items, setItems] = useState<TodoType[]>(() => {
     const saved = localStorage.getItem("myInfo")
     return saved ? JSON.parse(saved) : []
   })
@@ -45,31 +45,23 @@ function Todo() {
   }
 
   const filteredItems = items.filter((item) => {
-    if (filter === "completed") {
-      return item.isDone
-    } else if (filter === "all") {
-      return true
-    } else if (filter === "active") {
-      return !item.isDone
-    }
+    if (filter === "completed") return item.isDone
+    if (filter === "active") return !item.isDone
     return true
   })
 
   return (
-    <div className="">
+    <div className={styles.container}>
+      <h1 className={styles.title}>To-Do List</h1>
 
       <TodoForm add={add} />
 
-      <Button
-        className=""
-        onClick={clear}>
-        Clear all
-      </Button>
-
-      <TodoFilter
-        filter={filter}
-        setFilter={setFilter}
-      />
+      <div className={styles.controls}>
+        <TodoFilter filter={filter} setFilter={setFilter} />
+        <Button className={styles.clearBtn} onClick={clear}>
+          Clear all
+        </Button>
+      </div>
 
       <TodoList
         filteredItems={filteredItems}

@@ -1,0 +1,13 @@
+.btnsFilter {
+  display: flex;
+  gap: 8px;
+}
+
+.active {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.active:hover {
+  background-color: #2563eb;
+}

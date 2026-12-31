@@ -1,33 +1,30 @@
+import styles from "../styles/TodoFilter.module.css"
 import Button from "./Button"
 
 type TodoFilterProps = {
   filter: string
   setFilter: (value: string) => void
 }
-function TodoFilter(props: TodoFilterProps) {
-  const {
-    filter,
-    setFilter,
-  } = props
 
+function TodoFilter({ filter, setFilter }: TodoFilterProps) {
   return (
-    <div className="btns-filter">
+    <div className={styles.btnsFilter}>
       <Button
-        className={filter === "all" ? "active" : ""}
+        className={filter === "all" ? styles.active : ""}
         onClick={() => setFilter("all")}
       >
         All
       </Button>
 
       <Button
-        className={filter === "active" ? "active" : ""}
+        className={filter === "active" ? styles.active : ""}
         onClick={() => setFilter("active")}
       >
         Active
       </Button>
 
       <Button
-        className={filter === "completed" ? "active" : ""}
+        className={filter === "completed" ? styles.active : ""}
         onClick={() => setFilter("completed")}
       >
         Completed

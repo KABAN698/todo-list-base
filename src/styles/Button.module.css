@@ -1,0 +1,18 @@
+.button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2f343f;
+  color: #e4e6eb;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background-color: #3e4452;
+}
+
+.button:active {
+  transform: scale(0.97);
+}

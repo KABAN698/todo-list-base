@@ -1,29 +1,26 @@
 import TodoItem from "./TodoItem"
 
+type TodoType = {
+  id: number
+  task: string
+  isDone: boolean
+}
+
 type TodoListProps = {
-  filteredItems: {
-    id: number
-    task: string
-    isDone: boolean
-  }[]
+  filteredItems: TodoType[]
   toggleTodo: (id: number) => void
   remove: (id: number) => void
 }
 
-function TodoList(props: TodoListProps) {
-
-  const {
-    filteredItems,
-    toggleTodo,
-    remove,
-  } = props
-
+function TodoList({ filteredItems, toggleTodo, remove }: TodoListProps) {
   return (
-    <ul className="task-list">
+    <ul>
       {filteredItems.map((item) => (
         <TodoItem
           key={item.id}
-          item={item}
+          id={item.id}
+          task={item.task}
+          isDone={item.isDone}
           toggleTodo={toggleTodo}
           remove={remove}
         />

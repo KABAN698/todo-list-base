@@ -1,32 +1,33 @@
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
+import styles from "../styles/TodoForm.module.css"
+import Button from "./Button"
 
 type TodoFormProps = {
   add: (taskText: string) => void
 }
 
-function TodoForm(props: TodoFormProps) {
-  const [info, setInfo] = useState("")
-  const { add } = props
+function TodoForm({ add }: TodoFormProps) {
+  const [text, setText] = useState("")
 
-  const addInForm = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!info.trim()) return
-    add(info.trim())
-    setInfo("")
+    if (!text.trim()) return
+    add(text.trim())
+    setText("")
   }
- 
+
   return (
-    <form className="task-form" onSubmit={addInForm}>
+    <form className={styles.form} onSubmit={handleSubmit}>
       <input
-        className="task-input"
+        className={styles.input}
         type="text"
-        placeholder="New task..."
-        value={info}
-        onChange={(e) => setInfo(e.target.value)}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Add a new task..."
       />
-      <button className="btn-add" type="submit">
+      <Button type="submit" className={styles.addBtn}>
         Add
-      </button>
+      </Button>
     </form>
   )
 }

@@ -1,45 +1,30 @@
+import styles from "../styles/TodoItem.module.css"
+import Button from "./Button"
+
 type TodoItemProps = {
-  item: {
-    id: number,
-    task: string
-    isDone: boolean
-  }
+  id: number
+  task: string
+  isDone: boolean
   toggleTodo: (id: number) => void
   remove: (id: number) => void
 }
 
-function TodoItem(props: TodoItemProps) {
-
-  const {
-    item,
-    toggleTodo,
-    remove,
-  } = props
-
+function TodoItem({ id, task, isDone, toggleTodo, remove }: TodoItemProps) {
   return (
-    <li className="task-item" >
-      <label
-        className="task-label"
-        style={{
-          textDecoration: item.isDone ? "line-through" : "none",
-          color: item.isDone ? "#737373" : "#e5e5e5",
-        }}
-      >
-        <span>{item.task}</span>
+    <li className={styles.item}>
+      <label className={styles.label}>
         <input
-          className="input-check"
+          className={styles.checkbox}
           type="checkbox"
-          checked={item.isDone}
-          onChange={() => toggleTodo(item.id)}
+          checked={isDone}
+          onChange={() => toggleTodo(id)}
         />
+        <span className={isDone ? styles.completed : ""}>{task}</span>
       </label>
-      <button
-        type="button"
-        className="btn-delete"
-        onClick={() => remove(item.id)}
-      >
-        Delete
-      </button>
+
+      <Button className={styles.deleteBtn} onClick={() => remove(id)}>
+        ✕
+      </Button>
     </li>
   )
 }

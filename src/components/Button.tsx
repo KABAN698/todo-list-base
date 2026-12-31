@@ -2,24 +2,17 @@ import styles from "../styles/Button.module.css"
 
 type ButtonProps = {
   children: React.ReactNode
-  type?: "button" | "submit"
+  type?: "button" | "submit" | "reset"
   className?: string
   onClick?: () => void
 }
 
-function Button(props: ButtonProps) {
-  const {
-    children,
-    type = "button",
-    className = "",
-    onClick
-  } = props
-
+function Button({ children, type = "button", className, onClick }: ButtonProps) {
   return (
     <button
       type={type}
+      className={`${styles.button} ${className || ""}`}
       onClick={onClick}
-      className={`btn ${className}`}
     >
       {children}
     </button>

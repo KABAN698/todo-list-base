@@ -52,7 +52,7 @@ function Todo() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>To-Do List</h1>
+      <h1 className={styles.title}>Todo</h1>
 
       <TodoForm add={add} />
 
